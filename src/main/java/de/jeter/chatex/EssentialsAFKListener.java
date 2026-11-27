@@ -13,7 +13,7 @@ public class EssentialsAFKListener implements Listener {
     public void onAFKChangeEvent(AfkStatusChangeEvent event) {
         Player player = event.getAffected().getBase();
         if (event.getValue()) {
-            String format = Config.TABLIST_FORMAT.getString().replace("%afk", Config.AFK_FORMAT.getString());
+            String format = Config.TABLIST_FORMAT.getString().replace("%afk%", Config.AFK_FORMAT.getString());
             player.setPlayerListName(Utils.replacePlayerPlaceholders(player, format));
             return;
         }

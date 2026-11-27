@@ -13,7 +13,7 @@ public class PurpurAFKListener implements Listener {
     public void onAFKChangeEvent(PlayerAFKEvent event) {
         Player player = event.getPlayer();
         if (event.isGoingAfk()) {
-            String format = Config.TABLIST_FORMAT.getString().replace("%afk", Config.AFK_FORMAT.getString());
+            String format = Config.TABLIST_FORMAT.getString().replace("%afk%", Config.AFK_FORMAT.getString());
             player.setPlayerListName(Utils.replacePlayerPlaceholders(player, format));
             return;
         }

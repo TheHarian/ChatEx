@@ -103,8 +103,8 @@ public class SmartAdManager implements AdManager {
         if (canceled) {
             uuidErrorMap.put(p.getUniqueId(), Config.ADS_THRESHOLD.getDouble());
             String message = Locales.MESSAGES_AD_NOTIFY.getString(p)
-                    .replaceAll("%player", Matcher.quoteReplacement(p.getName()))
-                    .replaceAll("%message", Matcher.quoteReplacement(msg));
+                    .replaceAll("%player%", Matcher.quoteReplacement(p.getName()))
+                    .replaceAll("%message%", Matcher.quoteReplacement(msg));
             Utils.notifyOps(message);
             ChatLogger.writeToAdFile(p, msg);
         } else {

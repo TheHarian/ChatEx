@@ -25,6 +25,8 @@ import de.jeter.chatex.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.command.*;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,11 +38,11 @@ public class CommandHandler implements CommandExecutor, TabCompleter {
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
             sender.sendMessage(Locales.COMMAND_INFO.getString(null)
-                    .replaceAll("%authors", Matcher.quoteReplacement(String.valueOf(ChatEx.getInstance().getDescription().getAuthors())))
-                    .replaceAll("%version", Matcher.quoteReplacement(ChatEx.getInstance().getDescription().getVersion())));
+                    .replaceAll("%authors%", Matcher.quoteReplacement(String.valueOf(ChatEx.getInstance().getDescription().getAuthors())))
+                    .replaceAll("%version%", Matcher.quoteReplacement(ChatEx.getInstance().getDescription().getVersion())));
             return true;
         } else if (args.length > 1) {
-            sender.sendMessage(Locales.COMMAND_RESULT_WRONG_USAGE.getString(null).replaceAll("%cmd", command.getName()));
+            sender.sendMessage(Locales.COMMAND_RESULT_WRONG_USAGE.getString(null).replaceAll("%cmd%", command.getName()));
             return true;
         } else {
             if (args[0].equalsIgnoreCase("reload")) {
@@ -59,7 +61,7 @@ public class CommandHandler implements CommandExecutor, TabCompleter {
                         }
                     }
                 } else {
-                    sender.sendMessage(Locales.COMMAND_RESULT_NO_PERM.getString(null).replaceAll("%perm", "chatex.reload"));
+                    sender.sendMessage(Locales.COMMAND_RESULT_NO_PERM.getString(null).replaceAll("%perm%", "chatex.reload"));
                 }
                 return true;
             } else if (args[0].equalsIgnoreCase("clear")) {
@@ -77,36 +79,36 @@ public class CommandHandler implements CommandExecutor, TabCompleter {
                     }
 
                     // The locale text is the source of truth for where "who cleared the chat" is
-                    // placed (via %prefix%displayname%suffix, same as every bundled translation).
+                    // placed (via %prefix% %displayname% %suffix%, same as every bundled translation).
                     // Appending it in code below is only a fallback for locale files saved before
-                    // this was configurable, i.e. that don't contain %displayname at all yet.
+                    // this was configurable, i.e. that don't contain %displayname% at all yet.
                     String rawMsg = Locales.MESSAGES_CLEAR.getString(null);
                     String msg;
-                    if (rawMsg.contains("%displayname")) {
+                    if (rawMsg.contains("%displayname%")) {
                         msg = clearer != null
                                 ? Locales.MESSAGES_CLEAR.getString(clearer)
-                                : rawMsg.replace("%prefix", "").replace("%displayname", who).replace("%suffix", "");
+                                : rawMsg.replace("%prefix%", "").replace("%displayname%", who).replace("%suffix%", "");
                     } else {
-                        msg = Utils.replacePlayerPlaceholders(clearer, rawMsg + (clearer != null ? "%prefix%displayname%suffix" : who));
+                        msg = Utils.replacePlayerPlaceholders(clearer, rawMsg + (clearer != null ? "%prefix% %displayname% %suffix%" : who));
                     }
 
                     Bukkit.broadcastMessage(msg);
                 } else {
-                    sender.sendMessage(Locales.COMMAND_RESULT_NO_PERM.getString(null).replaceAll("%perm", "chatex.clear"));
+                    sender.sendMessage(Locales.COMMAND_RESULT_NO_PERM.getString(null).replaceAll("%perm%", "chatex.clear"));
                 }
                 return true;
             } else if (args[0].equalsIgnoreCase("help") || args[0].equalsIgnoreCase("?")) {
                 sender.sendMessage(Locales.COMMAND_HELP_LINE.getString(null)
-                        .replaceAll("%cmd", Matcher.quoteReplacement(command.getName()))
-                        .replaceAll("%subcommand", "reload")
-                        .replaceAll("%description", Matcher.quoteReplacement(Locales.COMMAND_RELOAD_DESCRIPTION.getString(null))));
+                        .replaceAll("%cmd%", Matcher.quoteReplacement(command.getName()))
+                        .replaceAll("%subcommand%", "reload")
+                        .replaceAll("%description%", Matcher.quoteReplacement(Locales.COMMAND_RELOAD_DESCRIPTION.getString(null))));
                 sender.sendMessage(Locales.COMMAND_HELP_LINE.getString(null)
-                        .replaceAll("%cmd", Matcher.quoteReplacement(command.getName()))
-                        .replaceAll("%subcommand", "clear")
-                        .replaceAll("%description", Matcher.quoteReplacement(Locales.COMMAND_CLEAR_DESCRIPTION.getString(null))));
+                        .replaceAll("%cmd%", Matcher.quoteReplacement(command.getName()))
+                        .replaceAll("%subcommand%", "clear")
+                        .replaceAll("%description%", Matcher.quoteReplacement(Locales.COMMAND_CLEAR_DESCRIPTION.getString(null))));
                 return true;
             } else {
-                sender.sendMessage(Locales.COMMAND_RESULT_WRONG_USAGE.getString(null).replaceAll("%cmd", "/chatex"));
+                sender.sendMessage(Locales.COMMAND_RESULT_WRONG_USAGE.getString(null).replaceAll("%cmd%", "/chatex"));
                 return true;
             }
         }
@@ -114,7 +116,21 @@ public class CommandHandler implements CommandExecutor, TabCompleter {
     }
 
     @Override
-    public List<String> onTabComplete(CommandSender commandSender, Command command, String s, String[] strings) {
+    public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+        return filter(complete(sender), args);
+    }
+
+    private List<String> filter(List<String> list, String[] args) {
+        if (list == null) return null;
+        String last = args[args.length - 1];
+        List<String> result = new ArrayList<>();
+        for (String arg : list) {
+            if (arg.toLowerCase().startsWith(last.toLowerCase())) result.add(arg);
+        }
+        return result;
+    }
+
+    private List<String> complete(CommandSender commandSender) {
         List<String> possibleTabs = new ArrayList<>();
         if (commandSender.hasPermission("chatex.clear")) {
             possibleTabs.add("clear");

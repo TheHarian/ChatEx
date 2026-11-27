@@ -18,7 +18,6 @@
 
     <build>
         <defaultGoal>clean install</defaultGoal>
-        <finalName>${project.name}</finalName>
         <sourceDirectory>${basedir}/src/main/java/</sourceDirectory>
         <resources>
             <resource>
@@ -62,11 +61,8 @@
                 <artifactId>maven-shade-plugin</artifactId>
                 <version>3.6.2</version>
                 <configuration>
+                    <createDependencyReducedPom>false</createDependencyReducedPom>
                     <relocations>
-                        <relocation>
-                            <pattern>org.bstats</pattern>
-                            <shadedPattern>de.jeter.chatex.bstats</shadedPattern>
-                        </relocation>
                         <relocation>
                             <pattern>de.jeter.updatechecker</pattern>
                             <shadedPattern>de.jeter.chatex.updatechecker</shadedPattern>
@@ -148,12 +144,6 @@
             <artifactId>purpur-api</artifactId>
             <version>1.18.2-R0.1-SNAPSHOT</version>
             <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.bstats</groupId>
-            <artifactId>bstats-bukkit</artifactId>
-            <version>3.2.1</version>
-            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>com.github.TheJeterLP</groupId>

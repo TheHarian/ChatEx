@@ -123,7 +123,7 @@ public class ChatListener implements Listener {
         if (player.hasPermission("chatex.allowchat")) {
             return true;
         }
-        String msg = Locales.COMMAND_RESULT_NO_PERM.getString(player).replaceAll("%perm", "chatex.allowchat");
+        String msg = Locales.COMMAND_RESULT_NO_PERM.getString(player).replaceAll("%perm%", "chatex.allowchat");
         player.sendMessage(msg);
         event.setCancelled(true);
         return false;
@@ -155,7 +155,7 @@ public class ChatListener implements Listener {
 
     private String applyAdBlocker(AsyncPlayerChatEvent event, Player player, String chatMessage) {
         if (adManager.checkForAds(chatMessage, player)) {
-            String message = Locales.MESSAGES_AD.getString(null).replaceAll("%perm", "chatex.bypassads");
+            String message = Locales.MESSAGES_AD.getString(null).replaceAll("%perm%", "chatex.bypassads");
             MessageBlockedByAdManagerEvent blockedEvent = new MessageBlockedByAdManagerEvent(player, chatMessage, message);
             Bukkit.getPluginManager().callEvent(blockedEvent);
             chatMessage = blockedEvent.getMessage();
@@ -197,7 +197,7 @@ public class ChatListener implements Listener {
             if ((Config.RANGEMODE.getBoolean() && chatMessage.startsWith(Config.RANGEPREFIX.getString())) || Config.BUNGEECORD.getBoolean()) {
                 LogHelper.debug("Global mode enabled!");
                 if (!player.hasPermission("chatex.chat.global")) {
-                    player.sendMessage(Locales.COMMAND_RESULT_NO_PERM.getString(player).replaceAll("%perm", "chatex.chat.global"));
+                    player.sendMessage(Locales.COMMAND_RESULT_NO_PERM.getString(player).replaceAll("%perm%", "chatex.chat.global"));
                     event.setCancelled(true);
                     return null;
                 }
@@ -240,7 +240,7 @@ public class ChatListener implements Listener {
     private void forwardCrossServerMessage(Player player, RoutingResult routing) {
         if (routing.global() && Config.BUNGEECORD.getBoolean()) {
             LogHelper.debug("Local mode & Bungeecord mode enabled! Spreading Cross server message...");
-            String msgToSend = Utils.replacePlayerPlaceholders(player, routing.format().replaceAll("%message", Matcher.quoteReplacement(routing.chatMessage())));
+            String msgToSend = Utils.replacePlayerPlaceholders(player, routing.format().replaceAll("%message%", Matcher.quoteReplacement(routing.chatMessage())));
             ChannelHandler.getInstance().sendMessage(player, msgToSend);
         }
     }
@@ -248,8 +248,7 @@ public class ChatListener implements Listener {
     private void finalizeMessage(AsyncPlayerChatEvent event, Player player, RoutingResult routing) {
         LogHelper.debug("Replacing Placeholder in format...");
         String format = Utils.replacePlayerPlaceholders(player, routing.format());
-        format = Utils.escape(format);
-        format = format.replace("%%message", "%2$s");
+        format = format.replace("%message%", "%2$s");
         LogHelper.debug("Format after replacing: " + format);
 
         try {

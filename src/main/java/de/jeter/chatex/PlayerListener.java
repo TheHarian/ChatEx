@@ -62,14 +62,14 @@ public class PlayerListener implements Listener {
         if (Config.CHECK_UPDATE.getBoolean() && e.getPlayer().hasPermission("chatex.notifyupdate") && checker != null) {
             if (checker.getResult() == Result.UPDATE_FOUND) {
                 try {
-                    TextComponent msg = new TextComponent(Locales.UPDATE_FOUND.getString(null).replaceAll("%oldversion", ChatEx.getInstance().getDescription().getVersion()).replaceAll("%newversion", ChatEx.getInstance().getUpdateChecker().getLatestRemoteVersion()));
+                    TextComponent msg = new TextComponent(Locales.UPDATE_FOUND.getString(null).replaceAll("%oldversion%", ChatEx.getInstance().getDescription().getVersion()).replaceAll("%newversion%", ChatEx.getInstance().getUpdateChecker().getLatestRemoteVersion()));
                     msg.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(Locales.UPDATE_FOUND_HOVER.getString(null))));
                     msg.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, checker.getDownloadLink()));
                     e.getPlayer().spigot().sendMessage(msg);
                 } catch (NoClassDefFoundError ex) {
-                    e.getPlayer().sendMessage(Locales.UPDATE_FOUND.getString(null).replaceAll("%oldversion", ChatEx.getInstance().getDescription().getVersion()).replaceAll("%newversion", ChatEx.getInstance().getUpdateChecker().getLatestRemoteVersion()));
+                    e.getPlayer().sendMessage(Locales.UPDATE_FOUND.getString(null).replaceAll("%oldversion%", ChatEx.getInstance().getDescription().getVersion()).replaceAll("%newversion%", ChatEx.getInstance().getUpdateChecker().getLatestRemoteVersion()));
                 } catch (Exception ex) {
-                    e.getPlayer().sendMessage(Locales.UPDATE_FOUND.getString(null).replaceAll("%oldversion", ChatEx.getInstance().getDescription().getVersion()).replaceAll("%newversion", ChatEx.getInstance().getUpdateChecker().getLatestRemoteVersion()));
+                    e.getPlayer().sendMessage(Locales.UPDATE_FOUND.getString(null).replaceAll("%oldversion%", ChatEx.getInstance().getDescription().getVersion()).replaceAll("%newversion%", ChatEx.getInstance().getUpdateChecker().getLatestRemoteVersion()));
                 }
             }
         }

@@ -38,7 +38,7 @@ public class Utils {
             return replaceColors(string);
         }
         if (COLOR_CODE_PATTERN.matcher(string).find()) {
-            p.sendMessage(Locales.COMMAND_RESULT_NO_PERM.getString(p).replaceAll("%perm", "chatex.chat.color"));
+            p.sendMessage(Locales.COMMAND_RESULT_NO_PERM.getString(p).replaceAll("%perm%", "chatex.chat.color"));
         }
         return string;
     }
@@ -73,12 +73,12 @@ public class Utils {
         }
         String result = format;
 
-        result = result.replace("%displayname", player.getDisplayName());
-        result = result.replace("%prefix", PluginManager.getPrefix(player));
-        result = result.replace("%suffix", PluginManager.getSuffix(player));
-        result = result.replace("%player", player.getName());
-        result = result.replace("%world", player.getWorld().getName());
-        result = result.replace("%group", PluginManager.getGroupNames(player).length > 0 ? PluginManager.getGroupNames(player)[0] : "none");
+        result = result.replace("%displayname%", player.getDisplayName());
+        result = result.replace("%prefix%", PluginManager.getPrefix(player));
+        result = result.replace("%suffix%", PluginManager.getSuffix(player));
+        result = result.replace("%player%", player.getName());
+        result = result.replace("%world%", player.getWorld().getName());
+        result = result.replace("%group%", PluginManager.getGroupNames(player).length > 0 ? PluginManager.getGroupNames(player)[0] : "none");
 
         if (HookManager.checkPlaceholderAPI()) {
             LogHelper.debug("PlaceholderAPI is installed! Replacing...");
@@ -87,16 +87,12 @@ public class Utils {
         }
 
         if ((HookManager.checkEssentials() || HookManager.checkPurpur()) && Config.AFK_PLACEHOLDER.getBoolean()) {
-            result = result.replace("%afk", "");
+            result = result.replace("%afk%", "");
         }
 
         result = replaceColors(result);
 
         return result;
-    }
-
-    public static String escape(String string) {
-        return string.replace("%", "%%");
     }
 
     public static boolean checkForBypassString(String message) {

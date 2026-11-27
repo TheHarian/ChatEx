@@ -22,7 +22,6 @@ import de.jeter.chatex.plugins.PluginManager;
 import de.jeter.chatex.utils.*;
 import de.jeter.updatechecker.SpigotUpdateChecker;
 import de.jeter.updatechecker.UpdateChecker;
-import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class ChatEx extends JavaPlugin {
@@ -56,13 +55,6 @@ public class ChatEx extends JavaPlugin {
         }
 
         ChannelHandler.load();
-
-        if (Config.B_STATS.getBoolean()) {
-            Metrics metrics = new Metrics(this, 7744);
-            CustomCharts.addPermissionsPluginChart(metrics);
-            CustomCharts.addUpdateCheckerChart(metrics);
-            getLogger().info("Thanks for using bstats, it was enabled!");
-        }
 
         getLogger().info("Is now enabled!");
     }
